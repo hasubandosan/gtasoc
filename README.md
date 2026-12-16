@@ -13,11 +13,14 @@ EventBus: `input:action`{actorId,action:use|interact|attack|phone}, `npc:hit`{np
 Мир x −200..200, z −48..198. Чанки 50×50 строит cityBuilder по сиду, colliders чанка помечены `tag`. npcSpawner: `npc.ambient`, `world.dormant`, `world.nextId`. Меши людей и машин дальше 110 удаляются.
 
 ## Моды (0.5)
-`mods/manifest.json`: `{"слот":"файл.png"}`. Слоты: grass, road, water, roof, wall, house. PNG/JPG, лучше квадрат 256×256. Замени файл, и игра обновит его сама. Модели `.glb` и звуки пока не поддерживаются.
+`mods/manifest.json`: `{"слот":"файл.png"}`. Слоты: grass, road, water, roof, wall, house, banner1, banner2 (щиты, картинка 2:1). PNG/JPG, лучше квадрат 256×256. Замени файл, и игра обновит его сама. Модели `.glb` пока не поддерживаются.
+
+## Звуки (0.6)
+`mods/sounds.json`: ключи punch, hit, step, engine, phone, voice_hot_tempered, voice_drunk, voice_kind, voice_shy. WAV, MP3, OGG. Звук включается после первого клика или касания.
 cityBuilder отдаёт общие материалы в `ctx.materials` (цвет → материал).
 
 ## Ограничения
-Нет carTuning, звука, сохранений и сетевого транспорта.
+Нет carTuning, сохранений и сетевого транспорта.
 Модуль playerMovement двигает пешего игрока; graphicsAnim рисует, cameraView ведёт камеру, radar показывает радар.
 Обновление 0.3: input.camPitch; у водителя npc.carId, у машины car.driverId; временные поля npc goal, wp, detour.
 applyCommand учитывает только игрока p1.

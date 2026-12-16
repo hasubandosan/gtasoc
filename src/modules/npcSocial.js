@@ -2,7 +2,7 @@ import{dist}from'../core/world.js';
 const hello={hot_tempered:'Чего надо?',drunk:'О-о, братан… ик!',kind:'Привет! Помочь чем?',shy:'Ой… з-здравствуйте.'};
 export default{id:'npcSocial',init({world,bus}){const p=world.player;
 const rel=(n,v)=>{n.rel=Math.max(-100,Math.min(100,n.rel+v))};
-const talk=(n,text=hello[n.trait])=>bus.emit('panel',{title:`${n.name}: ${n.rel}`,text,options:[
+const talk=(n,text=hello[n.trait])=>bus.emit('panel',{trait:n.trait,title:`${n.name}: ${n.rel}`,text,options:[
 ['Поболтать',()=>{rel(n,n.trait==='kind'?10:n.trait==='shy'?4:7);p.skills.talk++;talk(n,'Приятно поговорить.')}],
 ['Подарить еду',()=>{if(!p.inv.food)return talk(n,'А еды-то у тебя нет.');p.inv.food--;rel(n,n.wealth==='poor'?30:n.wealth==='rich'?5:15);talk(n,'Спасибо!')}],
 ['Нагрубить',()=>{rel(n,-20);if(n.trait==='hot_tempered'){n.state='AGGRO';n.t=8}else if(n.trait==='shy'){n.state='FLEE';n.t=4}talk(n,'Ты нарываешься!')}],

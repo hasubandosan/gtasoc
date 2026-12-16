@@ -22,6 +22,12 @@ box(0,75,400,1,250,0x6f8f52,-.5);
 for(const v of ROADS){box(v,75,10,.1,250,0x454b50,0);for(let i=-44;i<198;i+=8)box(v,i,.3,.05,2,0xffffff,.08)}
 for(const v of[0,100]){box(0,v,400,.1,10,0x454b50,.01);for(let i=-196;i<200;i+=8)box(i,v,2,.05,.3,0xffffff,.09)}
 box(0,-45,400,.2,10,0x3f86b0,.1);box(0,-39,400,.8,.6,0xaaa79c,.4,true);
+// рекламные щиты: лицом на юг, картинка из слотов banner1/banner2
+ctx.billboards=new Map;
+for(const[slot,x]of[['banner1',9],['banner2',-9]]){for(const d of[-2.5,2.5])box(x+d,18,.3,3,.3,0x333333,1.5,true);
+box(x,18.15,6.4,3.4,.2,0x2b2f33,4.5);if(!scene)continue;
+const m=new THREE.MeshBasicMaterial({color:0xdddddd}),face=new THREE.Mesh(new THREE.PlaneGeometry(6,3),m);
+face.position.set(x,4.5,18);face.rotation.y=Math.PI;scene.add(face);ctx.billboards.set(slot,m)}
 // центр: панелька, частный сектор, рынок
 box(-24,24,20,18,9,0xc9c6bb,9,true);
 for(let y=2;y<18;y+=3)for(let x=-31;x<-15;x+=4)box(x,19.2,2,1,.8,0x7d93a0,y);
