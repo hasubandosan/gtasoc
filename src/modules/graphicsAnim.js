@@ -14,7 +14,7 @@ mesh(g,new THREE.IcosahedronGeometry(.29,0),SKIN,0,1.93,0);box(g,.45,.16,.45,hai
 for(const x of[-.1,.1])box(g,.07,.07,.04,DARK,x,1.96,.27);
 u.legs=[-.17,.17].map(x=>limb(g,x,.82,.24,.72,JEANS,DARK));
 u.arms=[-.47,.47].map(x=>limb(g,x,1.6,.18,.68,shirt,SKIN));u.phase=0};
-const col={rich:0x7b3f8c,middle:0x4e8a5c,poor:0x8a7a62},hair=[0x222222,0x9a9a9a,0x8a4b25,0xd9b45a];
+const col={rich:0x7b3f8c,middle:0x4e8a5c,poor:0x8a7a62,cop:0x1b2f6b},hair=[0x222222,0x9a9a9a,0x8a4b25,0xd9b45a];
 this.person=e=>human(e.id,e.id==='p1'?0x2f6fb0:col[e.wealth],hair[[...e.id].reduce((t,c)=>t+c.charCodeAt(0),0)%4]);
 this.car=c=>{const g=add(c.id);
 box(g,2,.55,3.9,c.color,0,.75);box(g,1.75,.6,1.9,0x9fc3d4,0,1.32,-.35);box(g,1.8,.1,1.7,c.color,0,1.67,-.4);

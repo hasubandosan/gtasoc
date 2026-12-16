@@ -3,6 +3,7 @@ import{move,dist,blocked}from'../core/world.js';
 const route=[[-2.5,34],[2.5,34],[2.5,-30],[-2.5,-30]];
 export default{id:'botAI',init(){this.next=8},update({world,bus},dt){const p=world.player;this.next-=dt;
 for(const n of world.npcs){const d=dist(n,p);n.t-=dt;
+if(n.cop)continue;
 if(n.carId){drive(world,n,dt);continue}
 if(d>100)continue;
 if(n.t<=0){n.state=Math.random()<.25?'SCAVENGE':'WANDER';n.t=2+Math.random()*4;n.a=Math.random()*6.28;

@@ -25,6 +25,9 @@ cityBuilder отдаёт общие материалы в `ctx.materials` (цв�
 ## Такси (0.8)
 Событие `taxi:open` открывает карту. Машина `{id:'taxi',taxi:true,driverId:'taxi'}` живёт в `world.cars`, пассажир: `player.carId='taxi'`. Маршрут: `findPath` по дорогам x −100/0/100 и z 0/100.
 
+## Розыск (0.9)
+`world.wanted {stars,hide,calls:[{id,t}],seq}`. Преступление — событие `npc:hit`. Патрульные: `npc.cop` в `world.npcs`, ими управляет только police.
+
 ## Ограничения
 Нет carTuning, сохранений и сетевого транспорта.
 Модуль playerMovement двигает пешего игрока; graphicsAnim рисует, cameraView ведёт камеру, radar показывает радар.

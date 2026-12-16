@@ -14,6 +14,6 @@ const item=['scrap','herb','cloth'][world.quests.length%3],reward={rich:500,midd
 world.quests.push({id:'q'+(world.quests.length+1),npcId:n.id,item,reward,done:false});talk(n,`Принеси ${item}. Плачу ${reward} ₽.`)};
 let hitAt=0;bus.on('input:action',({action})=>{if(p.carId)return;
 if(action==='attack'){if(Date.now()-hitAt<350)return;hitAt=Date.now()}const n=world.npcs.find(n=>!n.carId&&dist(n,p)<3);
-if(action==='interact'&&n)talk(n);if(action==='attack'&&n)bus.emit('npc:hit',{npcId:n.id,damage:10+p.inv.tool*15})});
+if(action==='interact'&&n&&!n.cop)talk(n);if(action==='attack'&&n)bus.emit('npc:hit',{npcId:n.id,damage:10+p.inv.tool*15})});
 bus.on('npc:hit',({npcId,damage})=>{const n=world.npcs.find(n=>n.id===npcId);n.hp-=damage;rel(n,-25);
 n.state=n.trait==='hot_tempered'&&n.hp>30?'AGGRO':'FLEE';n.t=7;bus.emit('toast',`${n.name}: отношения ${n.rel}`);if(n.hp<=0)n.hp=100})}}
