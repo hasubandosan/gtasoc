@@ -1,0 +1,15 @@
+# Район: Свобода и Связи (прототип 0.1)
+Запуск: `python -m http.server 8000`, открыть http://localhost:8000 (нужен интернет для Three.js).
+
+## Контракты
+Модуль: `export default {id, init(ctx), update?(ctx,dt)}`, ctx = {THREE, scene, camera, world, bus, input}.
+input = {f, s: -1..1, run, camYaw, lookAt}.
+WorldState: {v, colliders[{x,z,w,d,h}], player{id,x,z,a,hp,food,stamina,money,carId,inv,skills,running},
+npcs[{id,name,x,z,a,trait,wealth,rel,hp,state,t}], cars[{id,x,z,a,speed,color}], loot[{id,x,z,item,cd}], quests[{id,npcId,item,reward,done}]}
+EventBus: `input:action`{actorId,action:use|interact|attack|phone}, `npc:hit`{npcId,damage}, `craft`id, `consume`id,
+`toast`string, `panel`{title,text,options:[[label,fn]]}, `world:replaced`.
+
+## Ограничения
+Нет carTuning, состояния DRIVE, звука, сохранений и сетевого транспорта.
+Модуль playerMovement двигает пешего игрока; graphicsAnim только рисует и ведёт камеру.
+applyCommand учитывает только игрока p1.

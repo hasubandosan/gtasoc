@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Район: Свобода и Связи</title>
+<style>body{margin:0;overflow:hidden;font:14px system-ui;color:#fff;user-select:none;background:#8fb8d0}canvas{display:block;touch-action:none}#phone,#panel{touch-action:pan-y}#btns{touch-action:none}
+#hud,#toast,#panel,#phone,#stick,#btns{position:fixed}#hud{top:8px;left:8px;background:#233039cc;padding:8px;border-radius:6px}
+#toast{top:64px;left:8px;right:8px;text-align:center;text-shadow:0 1px 3px #000;pointer-events:none}
+button{font:inherit;color:#fff;background:#b83a32;border:0;border-radius:8px;padding:9px 12px;margin:3px}
+#btns{right:8px;bottom:16px;display:grid;grid-template-columns:1fr 1fr}
+#stick{left:20px;bottom:20px;width:110px;height:110px;border-radius:50%;background:#fff3;touch-action:none}
+#panel,#phone{display:none;background:#233039f2;border-radius:14px;padding:12px;overflow:auto}
+#panel{left:50%;bottom:150px;transform:translateX(-50%);width:min(88vw,380px);max-height:45vh}
+#phone{right:12px;top:8px;width:min(82vw,300px);height:min(70vh,480px);border:4px solid #111;z-index:2}</style>
+<div id="hud"></div><div id="toast"></div><div id="panel"></div><div id="phone"></div><div id="stick"></div>
+<div id="btns"><button data-a="use">Авто (E)</button><button data-a="interact">Действие (F)</button><button data-a="attack">Удар (Space)</button><button data-a="phone">Телефон (P)</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="./src/main.js"></script></html>
