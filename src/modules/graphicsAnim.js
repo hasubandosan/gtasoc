@@ -16,16 +16,16 @@ u.legs=[-.17,.17].map(x=>limb(g,x,.82,.24,.72,JEANS,DARK));
 u.arms=[-.47,.47].map(x=>limb(g,x,1.6,.18,.68,shirt,SKIN));u.phase=0};
 const col={rich:0x7b3f8c,middle:0x4e8a5c,poor:0x8a7a62},hair=[0x222222,0x9a9a9a,0x8a4b25,0xd9b45a];
 this.person=e=>human(e.id,e.id==='p1'?0x2f6fb0:col[e.wealth],hair[[...e.id].reduce((t,c)=>t+c.charCodeAt(0),0)%4]);
-for(const c of world.cars){const g=add(c.id);
+this.car=c=>{const g=add(c.id);
 box(g,2,.55,3.9,c.color,0,.75);box(g,1.75,.6,1.9,0x9fc3d4,0,1.32,-.35);box(g,1.8,.1,1.7,c.color,0,1.67,-.4);
 for(const z of[-2,2])box(g,2.05,.22,.15,DARK,0,.6,z);
 for(const x of[-.65,.65]){box(g,.4,.18,.05,0xfff2b0,x,.83,1.96);box(g,.4,.18,.05,0xd8362c,x,.83,-1.96)}
 g.userData.wheels=[];for(const x of[-1,1])for(const z of[-1.3,1.3]){const w=new THREE.Group;w.position.set(x,.45,z);g.add(w);g.userData.wheels.push(w);
-for(const[r,h,k]of[[.45,.3,DARK],[.2,.33,0xbfc3c6]])mesh(w,new THREE.CylinderGeometry(r,r,h,8),k,0,0,0).rotation.z=Math.PI/2}}
+for(const[r,h,k]of[[.45,.3,DARK],[.2,.33,0xbfc3c6]])mesh(w,new THREE.CylinderGeometry(r,r,h,8),k,0,0,0).rotation.z=Math.PI/2}};world.cars.forEach(this.car);
 for(const l of world.loot){const g=add(l.id);box(g,.9,.7,.9,0xc08a3e,0,.35);box(g,.95,.12,.2,0x6b4a2f,0,.72)}},
 update({world},dt){const M=this.meshes,p=world.player,car=world.cars.find(c=>c.id===p.carId);
 const all=[p,...world.npcs,...world.cars,...world.loot],live=new Set;
-for(const e of all){if(e.trait&&Math.hypot(e.x-p.x,e.z-p.z)>110)continue;live.add(e.id);if(!M.has(e.id))this.person(e);
+for(const e of all){if(e.trait&&Math.hypot(e.x-p.x,e.z-p.z)>110)continue;live.add(e.id);if(!M.has(e.id))(e.color!==undefined?this.car:this.person)(e);
 const g=M.get(e.id),u=g.userData;
 const moved=Math.hypot(e.x-g.position.x,e.z-g.position.z);g.position.set(e.x,0,e.z);g.rotation.y=e.a||0;
 if(u.legs){const walk=moved>.005&&moved<1;if(walk)u.phase+=moved*3;const s=walk?Math.sin(u.phase)*.7:0;

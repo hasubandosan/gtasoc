@@ -22,6 +22,9 @@ cityBuilder отдаёт общие материалы в `ctx.materials` (цв�
 ## Здания (0.7)
 `world.doors[{id,x,z,unique?,tag?}]`, `player.inside {doorId,back}`, `world.looted{doorId:true}`. Комната находится при x=500. Уникальные интерьеры: `mods/interiors.json`, предметы `[x,z,ширина,высота,глубина,цвет]`, комната 10×8. Уникальное здание ставится в cityBuilder через `door(x,z,сторона,имя)`.
 
+## Такси (0.8)
+Событие `taxi:open` открывает карту. Машина `{id:'taxi',taxi:true,driverId:'taxi'}` живёт в `world.cars`, пассажир: `player.carId='taxi'`. Маршрут: `findPath` по дорогам x −100/0/100 и z 0/100.
+
 ## Ограничения
 Нет carTuning, сохранений и сетевого транспорта.
 Модуль playerMovement двигает пешего игрока; graphicsAnim рисует, cameraView ведёт камеру, radar показывает радар.

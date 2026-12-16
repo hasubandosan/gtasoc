@@ -1,6 +1,6 @@
 import*as THREE from'three';
 import{createBus}from'./core/bus.js';import{createWorld}from'./core/world.js';import{createInput}from'./core/input.js';import{createNetworkStub}from'./core/net.js';
-const names=['cityBuilder','assets','audio','vehiclePhysics','botAI','npcSpawner','npcSocial','survivalCraft','interiors','playerMovement','graphicsAnim','cameraView','phoneUI','radar'];
+const names=['cityBuilder','assets','audio','vehiclePhysics','botAI','npcSpawner','npcSocial','survivalCraft','interiors','taxi','playerMovement','graphicsAnim','cameraView','phoneUI','radar'];
 const bus=createBus(),world=createWorld();
 const renderer=new THREE.WebGLRenderer({antialias:true});document.body.append(renderer.domElement);
 const scene=new THREE.Scene;scene.background=new THREE.Color(0x8fb8d0);
