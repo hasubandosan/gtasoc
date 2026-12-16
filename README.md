@@ -19,6 +19,9 @@ EventBus: `input:action`{actorId,action:use|interact|attack|phone}, `npc:hit`{np
 `mods/sounds.json`: ключи punch, hit, step, engine, phone, voice_hot_tempered, voice_drunk, voice_kind, voice_shy. WAV, MP3, OGG. Звук включается после первого клика или касания.
 cityBuilder отдаёт общие материалы в `ctx.materials` (цвет → материал).
 
+## Здания (0.7)
+`world.doors[{id,x,z,unique?,tag?}]`, `player.inside {doorId,back}`, `world.looted{doorId:true}`. Комната находится при x=500. Уникальные интерьеры: `mods/interiors.json`, предметы `[x,z,ширина,высота,глубина,цвет]`, комната 10×8. Уникальное здание ставится в cityBuilder через `door(x,z,сторона,имя)`.
+
 ## Ограничения
 Нет carTuning, сохранений и сетевого транспорта.
 Модуль playerMovement двигает пешего игрока; graphicsAnim рисует, cameraView ведёт камеру, radar показывает радар.

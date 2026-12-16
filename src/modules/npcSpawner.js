@@ -4,7 +4,7 @@ const MAX=14,NEAR=30,FAR=75,GONE=100;
 const names=['Гена','Оля','Рустам','Зина','Паша','Вика','Толик','Света'],traits=['hot_tempered','drunk','kind','shy'],wealth=['poor','middle','middle','rich'];
 const pick=a=>a[Math.random()*a.length|0];
 export default{id:'npcSpawner',init({world}){world.dormant??=[];world.nextId??=1;this.t=0},
-update({world},dt){if((this.t-=dt)>0)return;this.t=.25;const p=world.player;
+update({world},dt){if(world.player.inside||(this.t-=dt)>0)return;this.t=.25;const p=world.player;
 // знакомых не забываем: они ждут в dormant
 world.npcs=world.npcs.filter(n=>{if(!n.ambient||n.carId||dist(n,p)<GONE)return true;
 if(n.rel||world.quests.some(q=>q.npcId===n.id))world.dormant.push(n);return false});
