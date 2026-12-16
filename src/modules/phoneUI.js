@@ -4,9 +4,9 @@ const btn=(el,label,fn)=>{const b=document.createElement('button');b.textContent
 const line=(el,text)=>{const d=document.createElement('p');d.textContent=text;el.append(d)};
 const draw=()=>{const el=$('phone');el.replaceChildren();
 for(const t of['Связи','Задания','Инвентарь','Навыки','Титры'])btn(el,t,()=>{tab=t;draw()});
-if(tab==='Связи')for(const n of world.npcs){line(el,`${n.name} · ${n.trait}, ${n.wealth} · ${n.rel}`);
+if(tab==='Связи')for(const n of[...world.npcs,...world.dormant].filter(n=>!n.ambient||n.rel)){line(el,`${n.name} · ${n.trait}, ${n.wealth} · ${n.rel}`);
 btn(el,'Позвонить',()=>{if(n.rel<20)return bus.emit('toast',n.name+' не берёт трубку');const l=world.loot.find(l=>!l.cd);bus.emit('toast',l?`Наводка: ${l.item} у точки ${l.x}, ${l.z}`:'Пока тихо')})}
-if(tab==='Задания'){if(!world.quests.length)line(el,'Заданий нет. Поговори с соседями.');for(const q of world.quests)line(el,`${q.done?'✓':'•'} ${world.npcs.find(n=>n.id===q.npcId).name}: ${q.item}, ${q.reward} ₽`)}
+if(tab==='Задания'){if(!world.quests.length)line(el,'Заданий нет. Поговори с соседями.');for(const q of world.quests)line(el,`${q.done?'✓':'•'} ${[...world.npcs,...world.dormant].find(n=>n.id===q.npcId)?.name}: ${q.item}, ${q.reward} ₽`)}
 if(tab==='Инвентарь'){line(el,Object.entries(p.inv).map(([k,v])=>k+': '+v).join(', '));
 for(const id in recipes)btn(el,`Создать ${id} (${Object.entries(recipes[id]).map(([k,v])=>v+' '+k)})`,()=>{bus.emit('craft',id);draw()});
 for(const id of['food','medkit'])btn(el,'Использовать '+id,()=>{bus.emit('consume',id);draw()})}

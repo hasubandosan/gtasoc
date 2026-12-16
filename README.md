@@ -9,6 +9,13 @@ npcs[{id,name,x,z,a,trait,wealth,rel,hp,state,t}], cars[{id,x,z,a,speed,color}],
 EventBus: `input:action`{actorId,action:use|interact|attack|phone}, `npc:hit`{npcId,damage}, `craft`id, `consume`id,
 `toast`string, `panel`{title,text,options:[[label,fn]]}, `world:replaced`.
 
+## Город (0.4)
+Мир x −200..200, z −48..198. Чанки 50×50 строит cityBuilder по сиду, colliders чанка помечены `tag`. npcSpawner: `npc.ambient`, `world.dormant`, `world.nextId`. Меши людей и машин дальше 110 удаляются.
+
+## Моды (0.5)
+`mods/manifest.json`: `{"слот":"файл.png"}`. Слоты: grass, road, water, roof, wall, house. PNG/JPG, лучше квадрат 256×256. Замени файл, и игра обновит его сама. Модели `.glb` и звуки пока не поддерживаются.
+cityBuilder отдаёт общие материалы в `ctx.materials` (цвет → материал).
+
 ## Ограничения
 Нет carTuning, звука, сохранений и сетевого транспорта.
 Модуль playerMovement двигает пешего игрока; graphicsAnim рисует, cameraView ведёт камеру, radar показывает радар.

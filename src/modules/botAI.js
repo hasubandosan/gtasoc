@@ -4,6 +4,7 @@ const route=[[-2.5,34],[2.5,34],[2.5,-30],[-2.5,-30]];
 export default{id:'botAI',init(){this.next=8},update({world,bus},dt){const p=world.player;this.next-=dt;
 for(const n of world.npcs){const d=dist(n,p);n.t-=dt;
 if(n.carId){drive(world,n,dt);continue}
+if(d>100)continue;
 if(n.t<=0){n.state=Math.random()<.25?'SCAVENGE':'WANDER';n.t=2+Math.random()*4;n.a=Math.random()*6.28;
 if(this.next<=0&&!world.npcs.some(o=>o.carId)){const c=world.cars.find(c=>c.id!==p.carId&&Math.abs(c.x)<5&&dist(c,n)<20);
 if(c){n.state='DRIVE';n.t=8;n.goal=c.id}}}
