@@ -1,7 +1,7 @@
 import{dist}from'../core/world.js';
 export const recipes={medkit:{cloth:1,herb:1},tool:{scrap:2},food:{herb:2}};
 export default{id:'survivalCraft',init({world,bus}){const p=world.player;
-bus.on('input:action',({action})=>{if(action!=='interact'||p.carId||world.npcs.some(n=>dist(n,p)<3))return;
+bus.on('input:action',({action})=>{if(action!=='interact'||p.carId||world.npcs.some(n=>!n.carId&&dist(n,p)<3))return;
 const l=world.loot.find(l=>!l.cd&&dist(l,p)<2.5);if(l){p.inv[l.item]++;l.cd=30;bus.emit('toast','Найдено: '+l.item)}});
 bus.on('craft',id=>{const r=recipes[id];if(Object.entries(r).some(([k,v])=>p.inv[k]<v))return bus.emit('toast','Не хватает материалов');
 for(const k in r)p.inv[k]-=r[k];p.inv[id]++;p.skills.craft++});

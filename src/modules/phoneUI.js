@@ -16,4 +16,4 @@ const close=()=>$('panel').style.display='none';
 bus.on('panel',({title,text,options})=>{const el=$('panel');el.style.display='block';el.replaceChildren();line(el,title);line(el,text);for(const[l,f]of options)btn(el,l,f);btn(el,'Закрыть',close)});
 bus.on('input:action',({action})=>{if(action!=='phone')return;close();const el=$('phone'),open=el.style.display!=='block';el.style.display=open?'block':'none';if(open)draw()});
 bus.on('toast',t=>{$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3000)})},
-update({world}){const p=world.player;document.getElementById('hud').textContent=`❤ ${p.hp|0}  🍞 ${p.food|0}  ⚡ ${p.stamina|0}  ₽ ${p.money}`}}
+update({world}){const p=world.player;document.getElementById('hud').textContent=`${p.money} ₽`}}

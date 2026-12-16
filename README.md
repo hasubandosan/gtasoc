@@ -10,6 +10,7 @@ EventBus: `input:action`{actorId,action:use|interact|attack|phone}, `npc:hit`{np
 `toast`string, `panel`{title,text,options:[[label,fn]]}, `world:replaced`.
 
 ## Ограничения
-Нет carTuning, состояния DRIVE, звука, сохранений и сетевого транспорта.
-Модуль playerMovement двигает пешего игрока; graphicsAnim только рисует и ведёт камеру.
+Нет carTuning, звука, сохранений и сетевого транспорта.
+Модуль playerMovement двигает пешего игрока; graphicsAnim рисует, cameraView ведёт камеру, radar показывает радар.
+Обновление 0.3: input.camPitch; у водителя npc.carId, у машины car.driverId; временные поля npc goal, wp, detour.
 applyCommand учитывает только игрока p1.

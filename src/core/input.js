@@ -1,4 +1,4 @@
-export function createInput(bus){const k={},s={f:0,s:0},i={f:0,s:0,run:false,camYaw:0,lookAt:0};
+export function createInput(bus){const k={},s={f:0,s:0},i={f:0,s:0,run:false,camYaw:0,camPitch:.2,lookAt:0};
 const act=a=>bus.emit('input:action',{actorId:'p1',action:a});
 const keys={KeyE:'use',KeyF:'interact',Space:'attack',KeyP:'phone'};
 addEventListener('keydown',e=>{k[e.code]=1;if(!e.repeat&&keys[e.code]){e.preventDefault();act(keys[e.code])}});
@@ -9,9 +9,12 @@ const drag=e=>{if(!st.hasPointerCapture(e.pointerId))return;const r=st.getBoundi
 s.s=Math.max(-1,Math.min(1,(e.clientX-r.x-55)/45));s.f=Math.max(-1,Math.min(1,-(e.clientY-r.y-55)/45))};
 st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);drag(e)};st.onpointermove=drag;
 st.onpointerup=st.onpointercancel=()=>s.f=s.s=0;
-let look=null,px=0;
-addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS'){look=e.pointerId;px=e.clientX}});
-addEventListener('pointermove',e=>{if(e.pointerId===look){i.camYaw-=(e.clientX-px)*.007;px=e.clientX;i.lookAt=Date.now()}});
+let look=null,px=0,py=0;
+const turn=(dx,dy)=>{i.camYaw-=dx*.005;i.camPitch=Math.max(-.1,Math.min(1.1,i.camPitch+dy*.004));i.lookAt=Date.now()};
+addEventListener('pointerdown',e=>{if(e.target.tagName!=='CANVAS')return;look=e.pointerId;px=e.clientX;py=e.clientY;
+if(e.pointerType==='mouse')e.target.requestPointerLock()});
+addEventListener('pointermove',e=>{if(document.pointerLockElement)return turn(e.movementX,e.movementY);
+if(e.pointerId===look){turn(e.clientX-px,e.clientY-py);px=e.clientX;py=e.clientY}});
 addEventListener('pointerup',()=>look=null);addEventListener('pointercancel',()=>look=null);
 i.poll=dt=>{const ax=(a,b)=>(k[a]?1:0)-(k[b]?1:0);
 i.f=ax('KeyW','KeyS')||ax('ArrowUp','ArrowDown')||s.f;i.s=ax('KeyD','KeyA')||s.s;i.run=!!(k.ShiftLeft||k.ShiftRight);
